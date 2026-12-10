@@ -2429,7 +2429,7 @@ class ComplexZmanimCalendar extends ZmanimCalendar {
       [DateTime? alos, DateTime? tzais]) {
     JewishCalendar jewishCalendar = JewishCalendar();
     jewishCalendar.setGregorianDate(
-        getCalendar().year, getCalendar().month, getCalendar().day);
+        getCalendar().year, getCalendar().month - 1, getCalendar().day);
 
     // Do not calculate for impossible dates, but account for extreme cases. In the extreme case of Rapa Iti in French
     // Polynesia on Dec 2027 when kiddush Levana 3 days can be said on _Rosh Chodesh_, the sof zman Kiddush Levana
@@ -2489,7 +2489,7 @@ class ComplexZmanimCalendar extends ZmanimCalendar {
   DateTime? getSofZmanKidushLevana15Days([DateTime? alos, DateTime? tzais]) {
     JewishCalendar jewishCalendar = JewishCalendar();
     jewishCalendar.setGregorianDate(
-        getCalendar().year, getCalendar().month, getCalendar().day);
+        getCalendar().year, getCalendar().month - 1, getCalendar().day);
 
     // Do not calculate for impossible dates, but account for extreme cases. In the extreme case of Rapa Iti in
     // French Polynesia on Dec 2027 when kiddush Levana 3 days can be said on _Rosh Chodesh_, the sof zman Kiddush
@@ -2528,7 +2528,7 @@ class ComplexZmanimCalendar extends ZmanimCalendar {
   DateTime? getTchilasZmanKidushLevana3Days([DateTime? alos, DateTime? tzais]) {
     JewishCalendar jewishCalendar = JewishCalendar();
     jewishCalendar.setGregorianDate(
-        getCalendar().year, getCalendar().month, getCalendar().day);
+        getCalendar().year, getCalendar().month - 1, getCalendar().day);
 
     // Do not calculate for impossible dates, but account for extreme cases. Tchilas zman kiddush Levana 3 days for
     // the extreme case of Rapa Iti in French Polynesia on Dec 2027 when kiddush Levana 3 days can be said on the evening
@@ -2567,7 +2567,7 @@ class ComplexZmanimCalendar extends ZmanimCalendar {
   DateTime? getZmanMolad() {
     JewishCalendar jewishCalendar = JewishCalendar();
     jewishCalendar.setGregorianDate(
-        getCalendar().year, getCalendar().month, getCalendar().day);
+        getCalendar().year, getCalendar().month - 1, getCalendar().day);
 
     // Optimize to not calculate for impossible dates, but account for extreme cases. The molad in the extreme case of Rapa
     // Iti in French Polynesia on Dec 2027 occurs on the night of the 27th of Kislev. In the case of Anadyr, Russia on
@@ -2627,7 +2627,7 @@ class ComplexZmanimCalendar extends ZmanimCalendar {
   DateTime? getTchilasZmanKidushLevana7Days([DateTime? alos, DateTime? tzais]) {
     JewishCalendar jewishCalendar = JewishCalendar();
     jewishCalendar.setGregorianDate(
-        getCalendar().year, getCalendar().month, getCalendar().day);
+        getCalendar().year, getCalendar().month - 1, getCalendar().day);
 
     // Optimize to not calculate for impossible dates, but account for extreme cases. Tchilas zman kiddush Levana 7 days for
     // the extreme case of Rapa Iti in French Polynesia on Jan 2028 (when kiddush Levana 3 days can be said on the evening

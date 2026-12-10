@@ -3,6 +3,9 @@
 - Added `HaftaraCalculator`: the haftara of a day (weekly parsha, special Shabbos, Yom Tov, Tisha B'Av, Yom Kippur with Mincha), in Israel and the diaspora, and its closing blessing (`HaftaraBlessing`), after hebcal-leyning
 - Added `DailyRambamCalculator`: the Daily Rambam, 3 chapters or 1 chapter a day, with the introduction and the Haggadah, after hebcal-learning
 - Added `DailyMusarCalculator`: the daily Chofetz Chaim and Shemiras HaLashon of the Chofetz Chaim Heritage Foundation's calendars, after hebcal-learning, checked against it for every day of 5786-5792
+- Fixed `ZmanimCalendar.getCandleLighting()` on a night that ends Shabbos or Yom Tov (the second night of Yom Tov, Saturday night before Yom Tov or of Chanukah): it now returns _tzais_ (8.5°) instead of a time before Shabbos or Yom Tov ends. It returns null after the eighth day of Chanukah, gives Erev Chanukah its time, and takes `inIsrael` (default false) for the Israel holiday scheme (#90)
+- Fixed `ZmanimCalendar.isAssurBemlacha()` and the Kiddush Levana and molad methods of `ComplexZmanimCalendar` checking the date a month later, and throwing in December (#91)
+- Fixed the documentation of `JewishDate.getGregorianMonth()`: it returns 1-12, as `DateTime.month`
 
 ## 2.1.0
 - Added `TefilaRules.isAlHanissimRecited()`, `isYaalehVeyavoRecited()` and `isMizmorLesodaRecited()` with the `mizmorLesodaRecitedErevYomKippurAndPesach` setting (Sephardi custom), as in KosherJava

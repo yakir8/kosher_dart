@@ -43,17 +43,17 @@ void main() {
     // Rosh Hashana - 18:38 in Jerusalem, on UTC+3 summer time.
     complexZmanimCalendar.setCalendar(DateTime.utc(2021, 9, 6));
     expect(_getCandleLighting(complexZmanimCalendar), "15:38");
-    // Second Yom Tov - 19:11 local.
+    // Second Yom Tov: only after the first day ends, at tzais (8.5°) - 19:31 local.
     complexZmanimCalendar.setCalendar(DateTime.utc(2021, 9, 7));
-    expect(_getCandleLighting(complexZmanimCalendar), "16:11");
-    // Second Yom Tov after Shabbat - 18:55 local.
+    expect(_getCandleLighting(complexZmanimCalendar), "16:31");
+    // Second Yom Tov after Shabbat, at tzais - 19:15 local.
     complexZmanimCalendar.setCalendar(DateTime.utc(2020, 9, 19));
-    expect(_getCandleLighting(complexZmanimCalendar), "15:55");
+    expect(_getCandleLighting(complexZmanimCalendar), "16:15");
 
-    // Second Yom Tov in US - 19:46 in New York, which is on UTC-4 in April.
+    // Second Yom Tov in US, at tzais - 20:07 in New York, which is on UTC-4 in April.
     complexZmanimCalendar.setGeoLocation(GeoLocation.setLocation(
         "NY", 40.7127, -74.0059, DateTime.utc(2023, 4, 6)));
-    expect(_getCandleLighting(complexZmanimCalendar), "23:46");
+    expect(_getCandleLighting(complexZmanimCalendar), "00:07");
   });
 
   // Chanukah is not a full Yom Tov, so candle lighting time still applies on
