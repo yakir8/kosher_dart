@@ -6,6 +6,7 @@
 - Fixed `ZmanimCalendar.getCandleLighting()` on a night that ends Shabbos or Yom Tov (the second night of Yom Tov, Saturday night before Yom Tov or of Chanukah): it now returns _tzais_ (8.5°) instead of a time before Shabbos or Yom Tov ends. It returns null after the eighth day of Chanukah, gives Erev Chanukah its time, and takes `inIsrael` (default false) for the Israel holiday scheme (#90)
 - Fixed `ZmanimCalendar.isAssurBemlacha()` and the Kiddush Levana and molad methods of `ComplexZmanimCalendar` checking the date a month later, and throwing in December (#91)
 - Fixed the documentation of `JewishDate.getGregorianMonth()`: it returns 1-12, as `DateTime.month`
+- **Behavior change:** a morning zman now returns null when the sun does not reach its angle that day, as the evening ones always did and as in KosherJava: alos 16.1° in a northern summer (London, early June to early July), misheyakir in Stockholm, sunrise in a polar night, and the zmanim built on them. Before, a made-up time was returned. Code that assumed these are never null (`getAlosHashachar()!`) must handle null (#89)
 
 ## 2.1.0
 - Added `TefilaRules.isAlHanissimRecited()`, `isYaalehVeyavoRecited()` and `isMizmorLesodaRecited()` with the `mizmorLesodaRecitedErevYomKippurAndPesach` setting (Sephardi custom), as in KosherJava
