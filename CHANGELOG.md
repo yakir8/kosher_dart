@@ -1,3 +1,9 @@
+## 2.2.0
+- Added `JewishAnniversary.getYahrzeit()` and `getBirthdayOrAnniversary()`: the anniversary of a Hebrew date in a given year, with the customary rules for the 30th of Cheshvan and Kislev and for Adar in a leap year (`adarIIInLeapYear` for the Sephardi custom of a yahrzeit in Adar II), checked against hebcal for every 1st, 29th and 30th of 5740-5790
+- Added `HaftaraCalculator`: the haftara of a day (weekly parsha, special Shabbos, Yom Tov, Tisha B'Av, Yom Kippur with Mincha), in Israel and the diaspora, and its closing blessing (`HaftaraBlessing`), after hebcal-leyning
+- Added `DailyRambamCalculator`: the Daily Rambam, 3 chapters or 1 chapter a day, with the introduction and the Haggadah, after hebcal-learning
+- Added `DailyMusarCalculator`: the daily Chofetz Chaim and Shemiras HaLashon of the Chofetz Chaim Heritage Foundation's calendars, after hebcal-learning, checked against it for every day of 5786-5792
+
 ## 2.1.0
 - Added `TefilaRules.isAlHanissimRecited()`, `isYaalehVeyavoRecited()` and `isMizmorLesodaRecited()` with the `mizmorLesodaRecitedErevYomKippurAndPesach` setting (Sephardi custom), as in KosherJava
 - Added single-holiday checks to `JewishCalendar`, as in KosherJava: `isRoshHashana()`, `isYomKippur()`, `isSuccos()`, `isHoshanaRabba()`, `isShminiAtzeres()`, `isSimchasTorah()`, `isPesach()`, `isShavuos()` and `isTishaBav()`

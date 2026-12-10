@@ -44,6 +44,26 @@ import 'package:kosher_dart/kosher_dart.dart';
   String yomTov = hebrewDateFormatter.formatYomTov(jewishCalendar);
 ```
 
+##### Get a yahrzeit or a birthday
+```
+  JewishDate death = JewishDate.initDate(
+        jewishYear: 5759, jewishMonth: JewishDate.TEVES, jewishDayOfMonth: 2);
+  JewishDate? yahrzeit = JewishAnniversary.getYahrzeit(death, 5787);
+  // Sephardi custom: a death in Adar of a common year is remembered in Adar II of a leap year
+  JewishDate? sephardi = JewishAnniversary.getYahrzeit(death, 5787, adarIIInLeapYear: true);
+  JewishDate? birthday = JewishAnniversary.getBirthdayOrAnniversary(death, 5787);
+```
+
+##### Get the haftara and the daily learning
+```
+  JewishCalendar jewishCalendar = JewishCalendar()..inIsrael = true;
+  List<String> haftaros = HaftaraCalculator.getHaftaros(jewishCalendar); // e.g. ['Shabbat Zachor']
+  HaftaraBlessing? blessing = HaftaraCalculator.getHaftaraBlessing(jewishCalendar);
+  List<RambamYomiUnit> rambam = DailyRambamCalculator.getDailyRambam(jewishCalendar); // 3 chapters a day
+  List<ChofetzChaimReading> chofetzChaim = DailyMusarCalculator.getChofetzChaim(jewishCalendar);
+  List<ShemiratHaLashonReading> shemiratHaLashon = DailyMusarCalculator.getShemiratHaLashon(jewishCalendar);
+```
+
 ##### Get time of the day
 ```
   GeoLocation geoLocation = GeoLocation.setLocation(
