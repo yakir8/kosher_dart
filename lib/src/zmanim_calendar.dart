@@ -15,6 +15,7 @@
  */
 
 import 'package:kosher_dart/src/hebrewcalendar/jewish_calendar.dart';
+import 'package:kosher_dart/src/hebrewcalendar/jewish_date.dart';
 import 'package:kosher_dart/src/util/geo_location.dart';
 import 'package:kosher_dart/src/astronomical_calendar.dart';
 import 'package:kosher_dart/src/complex_zmanim_calendar.dart';
@@ -275,29 +276,40 @@ class ZmanimCalendar extends AstronomicalCalendar {
   DateTime? getTzais72() => AstronomicalCalendar.getTimeOffset(
       getElevationAdjustedSunset(), 72 * AstronomicalCalendar.MINUTE_MILLIS);
 
-  /// A method to return candle lighting time, calculated as [getCandleLightingOffset] minutes before
-  /// [getSeaLevelSunset] sea level sunset for Erev Shabat & Yom Tov, and calculated as after
-  /// TZEIT HACOCHAVIM for secand Yom Tov or Erev Yom Tov after Shabat. Else This method will return null.
-  /// Elevation adjustments are intentionally not performed by this method, but you can calculate it by
-  /// passing the elevation adjusted sunset to [getTimeOffset].
+  /// Returns the time candles are lit this evening, or null when none are lit.
   ///
-  /// return candle lighting time. If the calculation can't be computed such as in the Arctic Circle where there is at
-  ///         least one day a year where the sun does not rise, and one where it does not set, a null will be returned.
-  ///         See detailed explanation on top of the [AstronomicalCalendar] documentation.
+  /// - Erev Shabbos and Erev Yom Tov: [getCandleLightingOffset] minutes before [getSeaLevelSunset] sea level
+  ///   sunset.
+  /// - A night that ends Shabbos or the first day of Yom Tov (Saturday night before Yom Tov or of Chanukah, and the
+  ///   second night of Yom Tov): only once it has ended, at [getTzais] _tzais_ (8.5°).
+  /// - Any other night of Chanukah (Erev Chanukah through the seventh day): 13.5 minutes before the sun is 7.083°
+  ///   below the horizon. No Chanukah candles are lit after the eighth day.
+  ///
+  /// Elevation adjustments are intentionally not performed by this method, but you can calculate it by passing the
+  /// elevation adjusted sunset to [getTimeOffset].
+  ///
+  /// - [inIsrael]: whether to use the Israel holiday scheme (no second day of Yom Tov).
+  ///
+  /// Returns the candle lighting time, or null. If the calculation can't be computed such as in the Arctic Circle
+  /// where there is at least one day a year where the sun does not rise, and one where it does not set, a null will
+  /// be returned. See detailed explanation on top of the [AstronomicalCalendar] documentation.
   ///
   /// _see [getSeaLevelSunset]_
   /// _see [getCandleLightingOffset]_
   /// _see [setCandleLightingOffset]_
-  DateTime? getCandleLighting() {
-    JewishCalendar today = JewishCalendar.fromDateTime(getCalendar());
+  DateTime? getCandleLighting({bool inIsrael = false}) {
+    JewishCalendar today = JewishCalendar.fromDateTime(getCalendar())..inIsrael = inIsrael;
     int dayOfWeek = today.getDayOfWeek();
     if (dayOfWeek == 6) {
       return AstronomicalCalendar.getTimeOffset(getSeaLevelSunset(),
           -getCandleLightingOffset() * AstronomicalCalendar.MINUTE_MILLIS);
     }
-    if ((dayOfWeek == 7 && today.isErevYomTov()) ||
-        today.isErevYomTovSheni() ||
-        (today.isChanukah() && dayOfWeek != 6)) {
+    final chanukahNight = (today.isChanukah() && today.getDayOfChanukah() < 8) ||
+        (today.getJewishMonth() == JewishDate.KISLEV && today.getJewishDayOfMonth() == 24);
+    if ((dayOfWeek == 7 && (today.isErevYomTov() || chanukahNight)) || today.isErevYomTovSheni()) {
+      return getTzais();
+    }
+    if (chanukahNight) {
       return AstronomicalCalendar.getTimeOffset(
           getSunsetOffsetByDegrees(ComplexZmanimCalendar.ZENITH_7_POINT_083),
           -13.5 * AstronomicalCalendar.MINUTE_MILLIS);
@@ -518,7 +530,7 @@ class ZmanimCalendar extends AstronomicalCalendar {
   bool isAssurBemlacha(DateTime currentTime, DateTime tzais, bool inIsrael) {
     JewishCalendar jewishCalendar = JewishCalendar();
     jewishCalendar.setGregorianDate(
-        getCalendar().year, getCalendar().month, getCalendar().day);
+        getCalendar().year, getCalendar().month - 1, getCalendar().day);
     jewishCalendar.inIsrael = inIsrael;
 
     if (jewishCalendar.hasCandleLighting() &&

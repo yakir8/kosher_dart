@@ -1325,10 +1325,9 @@ class JewishDate implements Comparable<JewishDate> {
             : 0;
   }
 
-  /// Returns the Gregorian month (between 0-11).
+  /// Returns the Gregorian month, between 1 (January) and 12, as [DateTime.month].
   ///
-  /// Returns the Gregorian month (between 0-11). Note: this class uses 0-based months (0 = January)
-  /// for its public API, unlike [DateTime] which uses 1-based months.
+  /// Note that [setGregorianDate] and [setGregorianMonth] expect a 0-based month (0 = January), as KosherJava.
   int getGregorianMonth() {
     return _gregorianMonth;
   }

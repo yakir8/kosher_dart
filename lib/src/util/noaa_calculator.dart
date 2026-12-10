@@ -301,7 +301,7 @@ class NOAACalculator extends AstronomicalCalculator {
     double sdRad = radians(solarDec);
     double x = (cos(radians(zenith)) / (cos(latRad) * cos(sdRad)) -
         tan(latRad) * tan(sdRad));
-    x = max(min(1, x), -1);
+    // NaN when the sun does not reach the zenith that day, as at sunset: the zman is then null.
     return acos(x); // in radians
   }
 
