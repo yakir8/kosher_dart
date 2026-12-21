@@ -457,9 +457,10 @@ class AstronomicalCalendar {
     double calculatedTime = time;
 
     DateTime adjustedCalendar = getAdjustedCalendar();
-    DateTime cal = DateTime(
+    // UTC, as in KosherJava. A local midnight costs time zone lookups, and on a
+    // day whose clocks jump forward at midnight it lands an hour off.
+    DateTime cal = DateTime.utc(
         adjustedCalendar.year, adjustedCalendar.month, adjustedCalendar.day);
-    cal = cal.add(cal.timeZoneOffset);
     int hours = calculatedTime.toInt(); // retain only the hours
     calculatedTime -= hours;
     int minutes = (calculatedTime *= 60).toInt(); // retain only the minutes
@@ -475,7 +476,9 @@ class AstronomicalCalendar {
     } else if (!isSunrise && localTimeHours + hours < 6) {
       cal = cal.add(const Duration(days: 1));
     }
-    return cal.add(Duration(hours: hours, minutes: minutes, seconds: seconds));
+    return cal
+        .add(Duration(hours: hours, minutes: minutes, seconds: seconds))
+        .toLocal();
   }
 
   /// Returns the dip below the horizon before sunrise that matches the offset minutes on passed in as a parameter. For

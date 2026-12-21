@@ -36,6 +36,10 @@ class GeoLocation {
   late String _locationName;
   late DateTime _dateTime;
 
+  /// The time zone offset of [_dateTime], read once: a local [DateTime] looks it
+  /// up in the system time zone on every read, and every zman reads it twice.
+  Duration? _timeZoneOffset;
+
   /// See also [getElevation].
   /// See also [setElevation].
   double? _elevation;
@@ -249,6 +253,7 @@ class GeoLocation {
   ///   The timeZone to set.
   void setDateTime(DateTime dateTime) {
     _dateTime = dateTime;
+    _timeZoneOffset = null;
   }
 
   /// A method that will return the location's local mean time offset in milliseconds from local [standard time](http://en.wikipedia.org/wiki/Standard_time). The globe is split into 360°, with
@@ -263,8 +268,9 @@ class GeoLocation {
   /// Returns the offset in milliseconds not accounting for Daylight saving time. A positive value will be returned
   /// East of the 15° timezone line, and a negative value West of it.
   double getLocalMeanTimeOffset() {
+    final timeZoneOffset = _timeZoneOffset ??= getDateTime().timeZoneOffset;
     return (getLongitude() * 4 * _MINUTE_MILLIS -
-            getDateTime().timeZoneOffset.inMilliseconds)
+            timeZoneOffset.inMilliseconds)
         .toDouble();
   }
 
